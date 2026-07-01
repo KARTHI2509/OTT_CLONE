@@ -1,0 +1,206 @@
+/* Catalog.css */
+
+.catalog-page {
+  padding: 110px 4% 60px 4%;
+  min-height: 80vh;
+  background-color: var(--bg-black);
+}
+
+.catalog-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 15px;
+}
+
+.catalog-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1;
+}
+
+/* Genre Dropdown Styles */
+.genre-dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.genre-dropdown-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.genre-dropdown-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--primary-accent);
+}
+
+.genre-dropdown-list {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  background-color: rgba(18, 19, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  width: 180px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+}
+
+.genre-dropdown-item {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  font-family: inherit;
+  transition: var(--transition-fast);
+}
+
+.genre-dropdown-item:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--primary-accent);
+}
+
+.genre-dropdown-item.active {
+  color: var(--primary-accent);
+  font-weight: 700;
+}
+
+/* Grid Layout for Filtered Items */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.catalog-card {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  background-color: var(--bg-card);
+  transition: var(--transition-smooth);
+}
+
+.catalog-card:hover {
+  transform: scale(1.04);
+  border-color: var(--primary-accent);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 10px rgba(0, 242, 254, 0.15);
+}
+
+.catalog-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.catalog-card:hover .catalog-card-img {
+  filter: brightness(0.7);
+}
+
+.catalog-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px 12px 12px 12px;
+  background: linear-gradient(to top, rgba(8, 9, 12, 0.95) 40%, rgba(8, 9, 12, 0.5) 70%, transparent 100%);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.catalog-card:hover .catalog-card-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.catalog-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catalog-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.catalog-card-year {
+  font-weight: 500;
+}
+
+.catalog-card-rating {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0px 4px;
+  font-size: 0.7rem;
+  border-radius: 2px;
+}
+
+/* Spinner Overlay for Grid Loads */
+.catalog-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 0;
+  color: var(--primary-accent);
+}
+
+.catalog-spinner {
+  animation: catalogSpin 1s linear infinite;
+}
+
+@keyframes catalogSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsiveness */
+@media (max-width: 576px) {
+  .catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  
+  .catalog-title {
+    font-size: 1.8rem;
+  }
+}

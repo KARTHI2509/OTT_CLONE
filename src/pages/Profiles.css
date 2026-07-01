@@ -1,0 +1,243 @@
+/* Profiles.css */
+
+.profiles-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-black);
+  overflow: hidden;
+  padding: 20px;
+}
+
+.profiles-title-container h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* Grid layout for profiles */
+.profiles-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 35px;
+  max-width: 900px;
+}
+
+.profile-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  width: 130px;
+}
+
+/* Avatar representation boxes */
+.profile-avatar-box {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  border: 3px solid transparent;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  background-color: var(--bg-card);
+}
+
+.profile-avatar-fill {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+/* Add profile controls styling */
+.add-avatar-box {
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.add-icon {
+  transition: var(--transition-fast);
+}
+
+.profile-item:hover .profile-avatar-box {
+  transform: scale(1.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.profile-item:hover .profile-avatar-box:not(.add-avatar-box) {
+  border-color: var(--text-primary) !important;
+}
+
+.profile-item:hover .add-avatar-box {
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+}
+
+.profile-item:hover .add-icon {
+  transform: scale(1.1);
+}
+
+.profile-name {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: var(--transition-fast);
+}
+
+.profile-item:hover .profile-name {
+  color: var(--text-primary);
+}
+
+/* Profile Creator view */
+.creator-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px;
+  border-radius: 16px;
+  position: relative;
+}
+
+.creator-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 20px;
+  transition: var(--transition-fast);
+}
+
+.creator-back-btn:hover {
+  color: var(--primary-accent);
+}
+
+.creator-card h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.creator-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.creator-error-msg {
+  background: rgba(255, 59, 48, 0.1);
+  border: 1px solid rgba(255, 59, 48, 0.3);
+  color: #ff3b30;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.creator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Avatar selectors styles */
+.avatar-selection-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.avatar-selection-section label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.avatar-color-grid {
+  display: flex;
+  gap: 14px;
+}
+
+.avatar-color-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--transition-fast);
+}
+
+.avatar-color-circle:hover {
+  transform: scale(1.08);
+}
+
+.avatar-color-circle.selected {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+.selected-avatar-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.creator-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.creator-submit-btn,
+.creator-cancel-btn {
+  flex: 1;
+  padding: 12px;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 576px) {
+  .profiles-grid {
+    gap: 20px;
+  }
+
+  .profile-item {
+    width: 100px;
+  }
+
+  .profile-avatar-box {
+    width: 90px;
+    height: 90px;
+  }
+
+  .profile-avatar-fill {
+    font-size: 2.8rem;
+  }
+
+  .profiles-title-container h1 {
+    font-size: 2rem;
+  }
+}
